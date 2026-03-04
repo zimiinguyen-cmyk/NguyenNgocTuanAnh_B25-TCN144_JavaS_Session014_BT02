@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý sản phẩm</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        input {
+            padding: 8px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Danh sách sản phẩm</h2>
+
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm Sản Phẩm</button>
+    </form>
+
+    <ul id="product-list"></ul>
+
+    <script>
+        const form = document.getElementById("product-form");
+        const nameInput = document.getElementById("product-name");
+        const priceInput = document.getElementById("product-price");
+        const productList = document.getElementById("product-list");
+
+        form.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const name = nameInput.value.trim();
+            const price = priceInput.value.trim();
+
+            if (name === "" || price === "") {
+                alert("Vui lòng nhập đầy đủ!");
+                return;
+            }
+
+            const product = {
+                id: Date.now(),
+                name: name,
+                price: Number(price)
+            };
+
+            const li = document.createElement("li");
+            li.className = "product-item";
+
+            li.textContent = product.name + " - " + product.price + " VND";
+
+            productList.appendChild(li);
+
+            nameInput.value = "";
+            priceInput.value = "";
+
+            nameInput.focus();
+        });
+    </script>
+
+</body>
+
+</html>
